@@ -4,6 +4,15 @@ ezNN is a dependency-free C99 multilayer perceptron. The library is `ezNN.c` and
 
 The public struct and the original function signatures are unchanged. `ezNN_seed` and `ezNN_set_verbose` are additions.
 
+## Highlights
+
+- Dependency-free C99 library plus the `runezNN` command-line trainer; links only libm.
+- Four training modes (L2 and L1 regression, binary and multiclass classification) and five activations (identity, ReLU, tanh, sigmoid, softmax).
+- Fused, numerically stable output gradients for sigmoid + binary cross-entropy and softmax + multiclass cross-entropy.
+- 223 unit checks, including central-difference gradient checks, run under ASan/UBSan on gcc and clang in CI; gradients agree with a NumPy reimplementation to about 1e-7 (`results/numpy_crosscheck.txt`).
+- Optional OpenMP build that keeps results bitwise identical to the single-thread build.
+- Compact binary model save/load format.
+
 ## Build
 
 ```sh
