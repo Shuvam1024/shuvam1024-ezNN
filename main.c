@@ -1,3 +1,6 @@
+#include <errno.h>
+#include <limits.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -34,6 +37,31 @@ static int str_to_act_array(char *str, actType *arr, int maxn) {
         token = strtok(NULL, ",");
     }
     return i;
+}
+
+/* Strict numeric parsing: the whole argument must be one number. */
+static int parse_learning_rate(const char *text, float *out) {
+    char *end = NULL;
+    float v;
+    if (!text || !text[0]) return -1;
+    errno = 0;
+    v = strtof(text, &end);
+    if (end == text || !end || *end != '\0' || errno == ERANGE) return -1;
+    if (!isfinite(v) || v < 0.0f) return -1;
+    *out = v;
+    return 0;
+}
+
+static int parse_epochs(const char *text, int *out) {
+    char *end = NULL;
+    long v;
+    if (!text || !text[0]) return -1;
+    errno = 0;
+    v = strtol(text, &end, 10);
+    if (end == text || !end || *end != '\0' || errno == ERANGE) return -1;
+    if (v < 0 || v > INT_MAX) return -1;
+    *out = (int)v;
+    return 0;
 }
 
 static void usage_and_exit(char *prog, const char *message) {
@@ -132,9 +160,10 @@ int main(int argc, char *argv[]) {
     if (mode == MODE_BINARY_CLASSIFICATION && layer_activations[nlayers - 2] != ACT_SIGMOID)
         usage_and_exit(argv[0], "Binary classification requires ACT_SIGMOID on the output layer");
 
-    learning_rate = (float)atof(argv[4]);
-    epochs = atoi(argv[5]);
-    if (epochs < 0) usage_and_exit(argv[0], "Epoch count must be >= 0");
+    if (parse_learning_rate(argv[4], &learning_rate) != 0)
+        usage_and_exit(argv[0], "Learning rate must be a finite number >= 0");
+    if (parse_epochs(argv[5], &epochs) != 0)
+        usage_and_exit(argv[0], "Epoch count must be a whole number >= 0");
 
     training_csv = strtok(argv[6], ",");
     testing_csv = strtok(NULL, ",");
