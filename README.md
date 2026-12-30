@@ -1,5 +1,7 @@
 # ezNN
 
+[![CI](https://github.com/Shuvam1024/shuvam1024-ezNN/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Shuvam1024/shuvam1024-ezNN/actions/workflows/ci.yml)
+
 ezNN is a dependency-free C99 multilayer perceptron. The library is `ezNN.c` and `ezNN.h` and links only libm. `runezNN` trains and evaluates a network from CSV files. Training is online stochastic gradient descent in `float`, one sample at a time.
 
 The public struct and the original function signatures are unchanged. `ezNN_seed` and `ezNN_set_verbose` are additions.
