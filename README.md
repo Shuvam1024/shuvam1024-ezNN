@@ -206,3 +206,23 @@ The extra OpenMP check is the 1-thread versus 2-thread bitwise comparison.
 - Weight rows are not one contiguous matrix.
 - OpenMP is a compile flag, off by default, and only splits layers of width at least 64.
 - No MNIST runner. A download script for the raw files was not added.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `ezNN.c`, `ezNN.h` | The library: network init, forward pass, backprop, save/load |
+| `main.c` | The `runezNN` command-line trainer |
+| `readwrite_csv.c`, `readwrite_csv.h` | CSV loading for the CLI, tests, and benchmark |
+| `tests/test_eznn.c` | Unit tests, including gradient checks |
+| `bench/bench_eznn.c` | Training-time benchmark |
+| `tools/gen_datasets.c` | Builds the CSV files in `data/` from `data/iris.data` |
+| `tools/check_numpy.py` | Optional gradient cross-check against NumPy |
+| `data/` | Iris and synthetic regression splits, plus the generator manifest |
+| `scripts/` | Example runs and result collection |
+| `results/` | Saved benchmark, cross-check, and reference-comparison output |
+| `Makefile`, `CMakeLists.txt` | Make build (used by CI) and the optional CMake build |
+
+## License
+
+MIT. See [LICENSE](LICENSE).
